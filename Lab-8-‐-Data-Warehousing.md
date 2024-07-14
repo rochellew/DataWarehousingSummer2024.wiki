@@ -9,12 +9,11 @@ The first thing we want to do is create our tables. Our example data will have a
 
 ```SQL
 -- Create dimension tables
--- Create dimension tables
 CREATE TABLE DimMovie (
     MovieID INT PRIMARY KEY,
     MovieTitle VARCHAR(100),
     Genre VARCHAR(50),
-    ProductionCost DECIMAL(10,2)
+    ProductionCost DECIMAL(12,2)
 );
 
 CREATE TABLE DimTheater (
@@ -51,10 +50,10 @@ The tables are made, and all that's left for setting up this lab will be some du
 ```SQL
 -- Insert sample data
 INSERT INTO DimMovie VALUES
-(1, 'Interstellar Adventure', 'Sci-Fi', 200000000),
-(2, 'Romantic Comedy', 'Comedy', 50000000),
-(3, 'Historical Drama', 'Drama', 100000000),
-(4, 'Superhero Action', 'Action', 150000000);
+(1, 'It', 'Horror', 701842551),
+(2, 'Your Name', 'Romance', 382000000),
+(3, 'Guardians of the Galaxy, Vol. 3', 'Action', 845600000),
+(4, 'Oppenheimer', 'Drama', 974000000);
 
 INSERT INTO DimTheater VALUES
 (1, 'Cineplex Downtown', 'New York'),
