@@ -1,12 +1,8 @@
-# Lab 8 Instructions
-## CSCI 3020
-
 Welcome to Lab 8! The last lab seemed enjoyable to folks, so we'll give this format another shot! Ready, set, go.
-
 
 This lab will focus on a simplified set of data for movie theater sales across different regions.
 
-## Act I - Setup
+# Act I - Setup
 
 The first thing we want to do is create our tables. Our example data will have a dimension table for movie, theater, and time. These dimension tables can be generated with the following SQL statements.
 > ℹ️ Remember that we do dimension tables _before_ fact tables.
@@ -82,3 +78,35 @@ INSERT INTO FactMovieSales VALUES
 (7, 3, 4, 4, 1800, 21600),
 (8, 4, 1, 4, 3500, 52500);
 ```
+
+# Act II - Views
+Views allow us to simplify complex queries, provide query reusability, and improve interface design. This portion of the lab will have us generate some views for the data provided in the previous steps.
+```SQL
+-- View for total sales by movie and theater
+CREATE VIEW vw_SalesByMovieTheater AS
+SELECT 
+    m.MovieTitle,
+    t.TheaterName,
+    SUM(f.TicketsSold) AS TotalTickets,
+    SUM(f.Revenue) AS TotalRevenue
+FROM 
+    FactMovieSales f
+    JOIN DimMovie m ON f.MovieID = m.MovieID
+    JOIN DimTheater t ON f.TheaterID = t.TheaterID
+GROUP BY 
+    m.MovieTitle, t.TheaterName;
+
+-- View for quarterly movie sales
+CREATE VIEW vw_QuarterlyMovieSales AS
+SELECT 
+    t.Year,
+    t.Quarter,
+    SUM(f.Revenue) AS QuarterlyRevenue
+FROM 
+    FactMovieSales f
+    JOIN DimTime t ON f.TimeID = t.TimeID
+GROUP BY 
+    t.Year, t.Quarter;
+```
+
+
